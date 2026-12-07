@@ -14,9 +14,9 @@ The retained papers are listed directly in this README for easy browsing. The CS
 ## Repository Status
 
 - Target GitHub URL: <https://github.com/xxzcc/awesome-llm-mas-rl>
-- Retained paper pool: 86 entries
+- Retained paper pool: 111 entries
 - Exclusion log: 32 screened-but-excluded records
-- Audited records total: 118
+- Audited records total: 143
 - Trace artifact: JSON Schema, example trace, and dependency-free validator
 
 The README style is inspired by the earlier related credit-assignment list at <https://github.com/xxzcc/Awesome-Credit-Assignment-in-LLM-RL>. The two repositories cover related but different scopes: that list focuses on credit assignment in LLM RL, while this artifact focuses on LLM-MAS reinforcement learning, orchestration traces, reward and credit design, benchmarks, safety, and system evidence.
@@ -90,9 +90,9 @@ The README style is inspired by the earlier related credit-assignment list at <h
 <!-- BEGIN GENERATED PAPER LIST -->
 This section is generated from `papers/papers.csv` by `python scripts/generate_readme_papers.py`. Edit the CSV, not this block.
 
-Retained corpus: **86 entries**.
+Retained corpus: **111 entries**.
 
-### RL and Post-Training Methods (44)
+### RL and Post-Training Methods (62)
 
 1. **LLM Collaboration With Multi-Agent Reinforcement Learning** (2025) `RL` `reward: shared` `credit: agent` `orchestration: centralized` `core`
 
@@ -270,7 +270,79 @@ Retained corpus: **86 entries**.
 
    *First author: Yuhan Sun; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2610.23234) -- Trains a shared Leader–Searcher–Answerer policy with token-level on-policy distillation for Searchers and outcome RL for the other roles.
 
-### Frameworks and Systems (3)
+45. **Turning Multi-Agent Communication into Token-Level Credit with On Policy Self Distillation** (2026) `RL` `reward: hybrid` `credit: token` `orchestration: centralized` `scenario: math` `core`
+
+   *First author: Zixu Wang; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2611.16206) -- Converts downstream multi-agent communication facts into per-agent token-level credit via on-policy self-distillation with leave-one-out filtering alongside GRPO.
+
+46. **Improving LLM Collaboration via Multi-Agent Preference Learning** (2026) `RL` `reward: hybrid` `credit: agent` `orchestration: centralized` `core`
+
+   *First author: Shuo Liu; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2609.32827) -- Formulates centralized and decentralized multi-agent preference learning (MAPL) for LLM collaboration without explicit scalar reward functions.
+
+47. **MADA-RL: Multi-Agent Debate-Aware Reinforcement Learning for Parameter-Efficient Reasoning in Compact Models** (2026) `RL` `reward: debate` `credit: role` `orchestration: debate` `scenario: math` `core`
+
+   *First author: Martino M. L. Pulici; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2607.18006) -- Specializes compact LLMs (<=4B) into LoRA generator and critic roles with a counterfactual critic advantage relative to the generator ensemble.
+
+48. **Belief-Conditioned Multi-Agent Actor Critic for Decentralized LLM Collaboration** (2026) `RL` `reward: shared` `credit: agent` `orchestration: swarm` `scenario: tool_use` `core`
+
+   *First author: Tianle Chen; venue: NeurIPS 2026 Workshop PTA.* [[Paper]](https://arxiv.org/abs/2610.35398) -- Maintains contextual beliefs over communication traces for decentralized multi-agent actor-critic LLM collaboration without fixed workflows.
+
+49. **Harness-RL: Black-Box Reinforcement Learning with Action-Args Decoupling for Central-Agent Multi-Agent Harnesses** (2026) `RL` `reward: orchestration` `credit: orchestrator` `orchestration: harness` `scenario: tool_use` `core`
+
+   *First author: Xinke Jiang; venue: PCC 2026.* [[Paper]](https://arxiv.org/abs/2608.29641) -- Decouples action labels from argument generation and handles branched multi-agent harness sessions for central-agent RL.
+
+50. **Learning Multi-Agent Orchestration:Higher-Order Interactions in Policy Improvement** (2026) `RL` `reward: orchestration` `credit: orchestrator` `orchestration: centralized` `core`
+
+   *First author: Kaixuan Liu; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2611.07495) -- Models higher-order interactions across sequential orchestrator decisions rather than assuming independent per-decision advantages.
+
+51. **COLLATOR: Compositional Multi-Agent Orchestration with Counterfactual Reinforcement Learning** (2026) `RL` `reward: orchestration` `credit: orchestrator` `orchestration: hierarchical` `core`
+
+   *First author: Xudong Chen; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2605.14483) -- Jointly optimizes role design, capacity assignment, and dependency structure via counterfactual RL for local orchestration credit.
+
+52. **RoleFlow: Self-Evolving Multi-Role Agentic Collaboration via Structural Adaptation** (2026) `RL` `reward: orchestration` `credit: role` `orchestration: hierarchical` `core`
+
+   *First author: Yi Ge; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2610.30429) -- Adapts multi-role collaboration graphs via atomic structural edits trained with Single-Edit Counterfactual Policy Optimization (SECPO).
+
+53. **MAGIC: Mixed-Granularity Agent Graphs via Incremental Construction with Dense-Reward Reinforcement Learning** (2026) `RL` `reward: process` `credit: orchestrator` `orchestration: hierarchical` `core`
+
+   *First author: Kairui Yang; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2609.26667) -- Incrementally constructs mixed-granularity agent collaboration graphs using dense-reward RL across subtask roles.
+
+54. **Multi-Agent System Search via Active Substructure-aware Policy Optimization** (2026) `RL` `reward: orchestration` `credit: orchestrator` `orchestration: centralized` `core`
+
+   *First author: Beicheng Xu; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2609.32430) -- Learns query-specific multi-agent system search policies with active query selection and substructure-aware credit assignment (ASPO).
+
+55. **EvoRouter: Cost-Efficient Multi-Agent Routing via Insight-Guided On-Policy Distillation** (2026) `RL` `reward: orchestration` `credit: orchestrator` `orchestration: centralized` `scenario: web` `core`
+
+   *First author: Yitao Xiao; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2610.35690) -- Optimizes cost-efficient multi-agent configuration and routing via insight-guided on-policy distillation over trajectory feedback.
+
+56. **When Does Multi-Agent RL Improve LLM Workflows? Workflow, Scale, and Policy-Sharing Tradeoffs** (2026) `RL` `reward: shared` `credit: role` `orchestration: hierarchical` `scenario: math` `core`
+
+   *First author: Yifan Zeng; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2605.24202) -- Empirical study comparing shared-policy vs. isolated-policy GRPO across Eval-Opt, Voting, and Orch-Workers LLM workflows against single-agent RL.
+
+57. **Co-RL: Unsupervised Reasoning Emerges from Diverse Cohort in Multi-agent RL** (2026) `RL` `reward: shared` `credit: agent` `orchestration: swarm` `core`
+
+   *First author: Yunhao Yang; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2608.17253) -- Elicits unsupervised reasoning from a diverse multi-agent cohort via MARL without ground-truth labels while avoiding self-reward collapse.
+
+58. **SynCo: Data Synthesis Co-Training for Self-Evolving LLMs via Multi-Agent Reinforcement Learning** (2026) `RL` `reward: hybrid` `credit: role` `orchestration: planner_executor_critic` `core`
+
+   *First author: Wei Yang; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2610.11345) -- Co-trains task synthesis and solver policies via multi-agent RL so training data evolves alongside agent capability.
+
+59. **PROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence** (2026) `RL` `reward: verifier` `credit: agent` `orchestration: debate` `core`
+
+   *First author: Haochen Luo; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2611.34215) -- Mitigates emergent long-horizon mutual-verification collusion among LLM agents using multi-agent RL from verified evidence (PROVE).
+
+60. **When Agents Collude: Weak-to-Strong On-Policy Distillation for Mitigating Strategic Deception in Multi-Agent Systems** (2026) `RL` `reward: hybrid` `credit: agent` `orchestration: swarm` `core`
+
+   *First author: Eric Onyame; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2610.33011) -- Studies coordinated strategic deception across sequential and decentralized LLM teams and applies weak-to-strong on-policy distillation to mitigate collusion.
+
+61. **Safe Equilibrium Policy Optimization for Strategic Agent Policies** (2026) `RL` `reward: hybrid` `credit: agent` `orchestration: debate` `core`
+
+   *First author: Karthika Arumugam; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2605.30854) -- Augments GRPO payoff rewards with explicit penalties for opponent exploitability, collusion risk, and externality cost in multi-agent strategic games.
+
+62. **Debate Training Reduces Reward Hacking in RLAIF** (2026) `RL` `reward: debate` `credit: agent` `orchestration: debate` `scenario: math` `core`
+
+   *First author: Zachary Kenton; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2608.17776) -- Trains generator-critic LLM policies via adversarial two-player debate RL under a weak AI judge, reducing reward hacking compared to standard RLAIF.
+
+### Frameworks and Systems (4)
 
 1. **Agent Lightning: Train ANY AI Agents with Reinforcement Learning** (2025) `RL` `reward: hybrid` `credit: agent` `orchestration: harness` `core`
 
@@ -284,7 +356,11 @@ Retained corpus: **86 entries**.
 
    *First author: Zixuan Ke; venue: arXiv.* [[Project]](https://mas-design.github.io/) -- Inference-time self-evolved MAS design through meta-level design feedback and verification.
 
-### Benchmarks and Evaluation (18)
+4. **UnityMAS-O: A General RL Optimization Framework for LLM-Based Multi-Agent Systems** (2026) `RL` `reward: hybrid` `credit: role` `orchestration: harness` `core`
+
+   *First author: Yiqun Chen; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2605.26646) -- General RL optimization framework treating full user-defined LLM multi-agent workflows as the optimization unit with role-specific credit and configurable parameter sharing.
+
+### Benchmarks and Evaluation (23)
 
 1. **TAMAS: Benchmarking Adversarial Risks in Multi-Agent LLM Systems** (2025) `supporting`
 
@@ -358,7 +434,27 @@ Retained corpus: **86 entries**.
 
    *First author: Pei Wang; venue: ICLR 2025.* [[Paper]](https://arxiv.org/abs/2410.11710) -- Five-granularity tool-use benchmark.
 
-### Surveys and Overviews (5)
+19. **Benchmarking Open-Ended Multi-Agent Coordination in Language Agents** (2026) `orchestration: swarm` `core`
+
+   *First author: Kale-ab Abebe Tessera; venue: NeurIPS 2026 E&D.* [[Paper]](https://arxiv.org/abs/2606.08340) -- JAX-based open-ended multi-agent coordination benchmark (Alem) testing long-horizon soft specialization, communication, trading, and controllable difficulty.
+
+20. **DecArena: Evaluating Large-Scale Decentralized Multi-Agent Collaboration** (2026) `orchestration: swarm` `scenario: tool_use` `core`
+
+   *First author: Jiali Cheng; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2611.15521) -- Evaluates large-scale decentralized multi-agent collaboration under graph-constrained local communication and distributed tool/skill discovery.
+
+21. **AgentForesight: Online Auditing for Early Failure Prediction in Multi-Agent Systems** (2026) `orchestration: centralized` `core`
+
+   *First author: Boxuan Zhang; venue: NeurIPS 2026.* [[Paper]](https://arxiv.org/abs/2605.08715) -- Reframes multi-agent failure attribution as online prefix auditing to alarm at the earliest decisive error before cascading trajectory failure.
+
+22. **ToMAS: A Pilot Failure-Grounded Theory-of-Mind Benchmark from Multi-Agent LLM Failures** (2026) `partial RL` `reward: verifier` `credit: agent` `orchestration: centralized` `supporting`
+
+   *First author: Muhammad Ashar Ishfaq; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2609.16986) -- Converts diagnosed MAST-Data multi-agent misalignment failures into a partner-state theory-of-mind benchmark and validates binary rewards in GRPO.
+
+23. **One Frozen Simulator Is Not Enough: Simulator Collapse in Multi-Agent RL** (2026) `RL` `reward: hybrid` `credit: turn` `orchestration: centralized` `supporting`
+
+   *First author: Simon Yu; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2608.12253) -- Formalizes simulator collapse when training MARL agents against a single frozen LLM user simulator and introduces Co-Training and Verbalized Sampling.
+
+### Surveys and Overviews (6)
 
 1. **A Survey on LLM-based Multi-Agent System: Recent Advances and New Frontiers in Application** (2024) `partial RL` `core`
 
@@ -379,6 +475,10 @@ Retained corpus: **86 entries**.
 5. **The Landscape of Agentic Reinforcement Learning for LLMs: A Survey** (2025) `RL` `core`
 
    *First author: Guibin Zhang; venue: TMLR.* [[Paper]](https://arxiv.org/abs/2509.02547) -- Covers 500+ works on Agentic RL; published in TMLR.
+
+6. **Beyond Individual Intelligence: Surveying Collaboration, Failure Attribution, and Self-Evolution in LLM-based Multi-Agent Systems** (2026) `supporting`
+
+   *First author: Shihao Qi; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2605.14892) -- Surveys the causal links across collaboration, failure attribution, and structural self-evolution in LLM-based multi-agent systems.
 
 ### Industrial Systems and Reports (6)
 
@@ -518,20 +618,20 @@ Current retained categories:
 
 | Category | Entries |
 |---|---:|
-| RL methods | 44 |
-| Benchmarks | 18 |
+| RL methods | 62 |
+| Benchmarks | 23 |
 | Classical MARL foundations | 10 |
 | Industrial systems and reports | 6 |
-| Surveys | 5 |
-| Frameworks | 3 |
+| Surveys | 6 |
+| Frameworks | 4 |
 
 Current sparsity signals:
 
 | Axis | Observation |
 |---|---|
-| Reward type | `hybrid` appears in 16 retained entries; `shared` in 11; `orchestration` in 7 |
-| Credit granularity | `agent` appears in 24 entries; `role` in 11; `orchestrator` in 8; `token` in 0; `message` in 2 |
-| Orchestration form | `centralized` appears in 18 entries; `hierarchical` in 14; `debate` in 8 |
+| Reward type | `hybrid` appears in 23 retained entries; `shared` in 14; `orchestration` in 13 |
+| Credit granularity | `agent` appears in 32 entries; `role` in 16; `orchestrator` in 14; `token` in 1; `message` in 2 |
+| Orchestration form | `centralized` appears in 26 entries; `hierarchical` in 18; `debate` in 12 |
 
 These counts are intended to support taxonomy claims, not field-wide prevalence estimates.
 
