@@ -30,7 +30,7 @@
     "costs": {
       "type": "object",
       "required": ["tokens", "wall_clock_s"],
-      "additionalProperties": {"type": "number"},
+      "additionalProperties": {"type": "number", "minimum": 0},
       "properties": {
         "tokens": {"type": "number", "minimum": 0},
         "wall_clock_s": {"type": "number", "minimum": 0},

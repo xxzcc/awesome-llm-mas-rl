@@ -2,6 +2,8 @@
 
 Date: 2026-05-03
 
+This historical test predates [the December evidence review](../stopping.md).
+
 This stress test asks whether the paper's sparse-credit claims depend on
 fragile inclusion choices. It is not a new literature search after the
 2026-04-26 cutoff. It uses the retained pool, the exclusion log, and the

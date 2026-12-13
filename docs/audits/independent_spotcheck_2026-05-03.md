@@ -12,7 +12,7 @@ Cohen's kappa, Krippendorff's alpha, or PRISMA-quality duplicate coding.
 
 The spot-check covers 32 retained rows:
 
-- all claim-critical sparse-credit rows listed in `docs/claim_ledger.md`;
+- the two message rows and seven orchestrator rows (WideSeek-R1 was outside this check);
 - industrial deployment/training-shape rows used in the scale-gap argument;
 - representative RL-method rows across shared, hybrid, role, process,
   debate, and orchestration reward families;
@@ -59,7 +59,7 @@ The paper should not claim full multi-annotator reliability.  A truthful
 sentence would be:
 
 > A second-pass spot check by an independent reader covered 32 retained
-> rows, including all sparse-credit and industrial anchor rows.  The check
+> rows, including selected sparse-credit and industrial anchor rows.  The check
 > found high agreement under our broad controlled-field definitions, with
 > one credit-granularity disagreement (`HALO`) and several rows where the
 > distinction between broad design signal and strict explicit credit should

@@ -1,6 +1,6 @@
 # Search and Screening Protocol
 
-Date cutoff: 2026-05-04
+Date cutoff: 2026-05-04 · [Frozen input](../papers/snapshots/2026-05-04.csv)
 
 This artifact is a structured mapping review rather than a PRISMA
 systematic review. The goal is to map reward, credit, orchestration,
@@ -74,11 +74,11 @@ screening date, stage, and reason.
 
 ## Tagging and Audit Hooks
 
-Retained rows are tagged with controlled fields in `papers/papers.csv`.
+Retained rows are tagged with controlled fields in `papers/snapshots/2026-05-04.csv`.
 The statistics script recomputes the headline counts and cross-tabs:
 
 ```bash
-python scripts/generate_stats.py
+python scripts/generate_stats.py --survey
 ```
 
 The claim ledger maps central claims to exact filters. The independent
