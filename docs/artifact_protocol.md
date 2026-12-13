@@ -25,10 +25,4 @@ The paper distinguishes evidence types:
 
 ## Update Checklist
 
-When updating the artifact:
-
-1. Add or edit the record in `papers/papers.csv` or `papers/excluded.csv`.
-2. Keep controlled vocabulary values consistent with `README.md`.
-3. Regenerate statistics with `python scripts/generate_stats.py`.
-4. If the update changes headline counts, update `docs/STATS.md`.
-5. In the pull request or commit message, state which taxonomy cell or claim changed.
+Follow the [contribution checklist](../CONTRIBUTING.md) to update the living catalog, regenerate the statistics and verify the offline page. The May review uses the [frozen input](../papers/snapshots/2026-05-04.csv) and `python scripts/generate_stats.py --survey`.

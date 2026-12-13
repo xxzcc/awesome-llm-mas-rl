@@ -3,23 +3,30 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![License: CC0 + MIT](https://img.shields.io/badge/license-CC0%20%2B%20MIT-blue.svg)](LICENSE)
 
-Curated paper list, paper-pool artifact, and trace schema for:
+[![arXiv](https://img.shields.io/badge/arXiv-2605.02801-b31b1b.svg)](https://arxiv.org/abs/2605.02801)
 
-> Reinforcement Learning for LLM-based Multi-Agent Systems through Orchestration Traces
+**How do LLM teams learn whom to call, what to communicate and when to stop?** Explore reinforcement learning and post-training across agent teams, orchestration and evaluation.
 
-This repository accompanies a survey of reinforcement learning and post-training methods for LLM-based multi-agent systems. The survey studies RL not only over individual agent actions, but also over spawning, delegation, communication, aggregation, and stopping decisions. The central organizing idea is the **orchestration trace**: a temporal event graph recording orchestrator decisions, sub-agent spawns, inter-agent messages, tool calls, returns, aggregation steps, rewards, and costs.
+[Survey paper](https://arxiv.org/abs/2605.02801v1) · [Search offline](docs/index.html) · [CSV](papers/papers.csv) · [BibTeX](papers/papers.bib) · [Contribute](CONTRIBUTING.md)
 
-The retained papers are listed directly in this README for easy browsing. The CSV files and scripts remain the source of truth for auditability, statistics, and reproducibility.
+| Start with a question | Resource |
+|---|---|
+| How should I organize a team? | [Six topologies](#topology-cheat-sheet) and [reward families](#reward-families) |
+| How do I assign a shared reward? | [Credit units](#survey-maps) and the [credit assignment catalog](https://github.com/xxzcc/Awesome-Credit-Assignment-in-LLM-RL) |
+| Can a team learn to stop early? | [December evidence review](docs/stopping.md) covering IAPO, MAGIC, ASPO and three other methods |
+| How can I log and check an agent run? | [Example trace](trace-schema/example_trace.json) and [validator](trace-schema/README.md) |
 
 ## Repository Status
 
-- Target GitHub URL: <https://github.com/xxzcc/awesome-llm-mas-rl>
-- Retained paper pool: 111 entries
-- Exclusion log: 32 screened-but-excluded records
-- Audited records total: 143
-- Trace artifact: JSON Schema, example trace, and dependency-free validator
+<!-- BEGIN CATALOG TOTAL -->
+**Living catalog · 111 entries** · [Current statistics](docs/STATS.md)
+<!-- END CATALOG TOTAL -->
 
-The README style is inspired by the earlier related credit-assignment list at <https://github.com/xxzcc/Awesome-Credit-Assignment-in-LLM-RL>. The two repositories cover related but different scopes: that list focuses on credit assignment in LLM RL, while this artifact focuses on LLM-MAS reinforcement learning, orchestration traces, reward and credit design, benchmarks, safety, and system evidence.
+**Survey snapshot · May 4, 2026** · [84 retained entries](papers/snapshots/2026-05-04.csv) and [32 exclusions](papers/excluded.csv). The [survey conclusions](docs/claim_ledger.md) apply to this version. The living catalog includes these entries.
+
+**December update** · The original survey found no explicit RL training for stopping. [IAPO now provides evidence](docs/stopping.md) for learned early submission during team execution. Graph construction and branch termination are tracked separately.
+
+Open `docs/index.html` from a downloaded checkout for offline filtering and export.
 
 ## Table of Contents
 
@@ -35,6 +42,8 @@ The README style is inspired by the earlier related credit-assignment list at <h
 - [Citation](#citation)
 
 ## Survey Maps
+
+These diagrams describe the May survey. See [later stopping evidence](docs/stopping.md) for O5.
 
 <p align="center">
   <img src="assets/topologies.svg" alt="Six recurring LLM-MAS topologies" width="880">
@@ -76,6 +85,8 @@ The README style is inspired by the earlier related credit-assignment list at <h
 
 ### Benchmark Gap
 
+The May survey used four evaluation dimensions. E1 measures task success, E2 parallelism efficiency, E3 collaboration quality and E4 protocol overhead, including safety costs.
+
 | Domain | Cited examples | MAS-native status | Measures |
 | --- | --- | --- | --- |
 | Coding | SWE-Bench, ArtifactsBench, CodeCriticBench | No | E1 only |
@@ -110,9 +121,9 @@ Retained corpus: **111 entries**.
 
    *First author: Lang Feng; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2602.08847) -- Diagnoses GRPO instability in MAS; agent-wise normalization.
 
-5. **Contextual Counterfactual Credit Assignment for Multi-Agent Reinforcement Learning in LLM Collaboration** (2026) `RL` `reward: shared` `credit: message` `orchestration: centralized` `core`
+5. **The Trace Is the State: Exact Credit Assignment for LLM Agent Teams** (2026) `RL` `reward: shared` `credit: message` `orchestration: centralized` `core`
 
-   *First author: Yanjun Chen; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2603.06859) -- Counterfactual causal credit assignment at message level.
+   *First author: Yanjun Chen; venue: arXiv.* [[Paper]](https://arxiv.org/abs/2603.06859v4) -- C3 substitutes one message and reruns downstream decisions to estimate its terminal contribution.
 
 6. **Who Deserves the Reward? SHARP: Shapley Credit-based Optimization for Multi-Agent System** (2026) `RL` `reward: hybrid` `credit: agent` `orchestration: hierarchical` `scenario: tool_use` `core`
 
@@ -554,12 +565,13 @@ Retained corpus: **111 entries**.
 | Path | Contents |
 |---|---|
 | `papers/papers.csv` | Retained paper pool with 18 taxonomy fields |
+| `papers/stopping.csv` | Evidence on stopping decisions in six later papers |
 | `papers/excluded.csv` | Screening-decision log for excluded records |
 | `papers/papers.bib` | BibTeX database used by the manuscript |
 | `scripts/generate_readme_papers.py` | Regenerates the visible paper list in this README |
 | `scripts/generate_stats.py` | Recomputes corpus counts and cross-tabs |
-| `docs/STATS.md` | Static statistics snapshot used by the paper |
-| `docs/claim_ledger.md` | Maps central claims to artifact fields and boundaries |
+| `docs/STATS.md` | Generated statistics for the living catalog |
+| `docs/claim_ledger.md` | Maps May survey claims to the frozen 84 rows |
 | `docs/search_protocol_2026-04-26.md` | Search sources, query families, screening rules, and audit hooks |
 | `docs/audits/coverage_stress_test_2026-05-03.md` | Stress test for sparse-credit claims under near-miss exclusions |
 | `docs/audits/independent_spotcheck_2026-05-03.md` | Independent second-pass spot-check over 32 retained rows |
@@ -578,7 +590,8 @@ python scripts/generate_readme_papers.py
 Regenerate the corpus statistics:
 
 ```bash
-python scripts/generate_stats.py
+python scripts/generate_stats.py --write
+python scripts/build_explorer.py
 ```
 
 Validate the example orchestration trace:
@@ -614,41 +627,31 @@ The main controlled fields are:
 
 ## Headline Counts
 
-Current retained categories:
-
-| Category | Entries |
-|---|---:|
-| RL methods | 62 |
-| Benchmarks | 23 |
-| Classical MARL foundations | 10 |
-| Industrial systems and reports | 6 |
-| Surveys | 6 |
-| Frameworks | 4 |
-
-Current sparsity signals:
-
-| Axis | Observation |
+<!-- BEGIN CATALOG STATS -->
+| Field | Counts across the living catalog |
 |---|---|
-| Reward type | `hybrid` appears in 23 retained entries; `shared` in 14; `orchestration` in 13 |
-| Credit granularity | `agent` appears in 32 entries; `role` in 16; `orchestrator` in 14; `token` in 1; `message` in 2 |
-| Orchestration form | `centralized` appears in 26 entries; `hierarchical` in 18; `debate` in 12 |
+| Category | `rl_method` 62 · `benchmark` 23 · `classical_marl` 10 · `survey` 6 · `industry` 6 · `framework` 4 |
+| Reward type | `NA` 37 · `hybrid` 23 · `shared` 14 · `orchestration` 13 · `verifier` 8 · `debate` 6 · `individual` 4 · `role` 3 · `process` 3 |
+| Credit granularity | `NA` 40 · `agent` 32 · `role` 16 · `orchestrator` 14 · `turn` 6 · `message` 2 · `token` 1 |
+| Orchestration form | `NA` 36 · `centralized` 26 · `hierarchical` 18 · `debate` 12 · `swarm` 9 · `harness` 5 · `planner_executor_critic` 5 |
+<!-- END CATALOG STATS -->
 
 These counts are intended to support taxonomy claims, not field-wide prevalence estimates.
 
 ## Orchestration Trace Schema
 
-The trace schema records the minimum event graph needed to recompute reward, credit, parallelism, cost, and trace-level safety metrics without forcing authors to expose raw prompt or tool content.
+An orchestration trace connects decisions, messages, tool calls and returns to aggregate rewards and costs. Content references can replace raw text. Per-event attribution and parallel speedups require additional measurements.
 
-Required top-level fields:
+Minimal structural example:
 
 ```json
 {
   "trace_id": "...",
   "task_id": "...",
-  "events": [],
+  "events": [{"id": "e1", "t": 0, "type": "aggregate", "agent": "lead"}],
   "edges": [],
   "rewards": {},
-  "costs": {}
+  "costs": {"tokens": 0, "wall_clock_s": 0}
 }
 ```
 
@@ -675,7 +678,7 @@ Pull requests and issues are most useful when they identify one of:
 - A benchmark that measures collaboration quality, parallel efficiency, protocol overhead, trace-level safety, or long-trace credit behavior.
 - A correction to an existing tag in `papers/papers.csv`, with a citation and short justification.
 
-When adding a paper, update `papers/papers.csv`, regenerate this README with `python scripts/generate_readme_papers.py`, regenerate statistics with `python scripts/generate_stats.py`, and explain which taxonomy claim changes.
+Follow [the contribution checklist](CONTRIBUTING.md). When adding a paper, update `papers/papers.csv`, regenerate this README with `python scripts/generate_readme_papers.py`, regenerate statistics with `python scripts/generate_stats.py --write`, and explain which taxonomy claim changes.
 
 ## Citation
 

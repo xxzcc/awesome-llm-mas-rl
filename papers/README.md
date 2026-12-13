@@ -4,9 +4,12 @@ This directory contains the retained paper pool and screening-decision log for t
 
 ## Files
 
-- `papers.csv`: 111 retained entries with taxonomy tags.
+- `papers.csv` contains the living catalog with taxonomy tags.
+- [May snapshot](snapshots/2026-05-04.csv) preserves the 84 rows from [the historical checkout](https://github.com/xxzcc/awesome-llm-mas-rl/blob/a14d8de1d2caeea62db12d56978322cf824850a0/papers/papers.csv). Join by `key` and run `python scripts/generate_stats.py --survey` from the repository root to reproduce its counts.
 - `excluded.csv`: 32 screened-but-excluded records with decision notes.
 - `papers.bib`: BibTeX database used by the manuscript.
+
+The [stopping follow-up](stopping.csv) joins on `key`. Its six labels are scoped to [this dated review](../docs/stopping.md). Unlisted papers are unassessed by this follow-up.
 
 ## Schema
 
