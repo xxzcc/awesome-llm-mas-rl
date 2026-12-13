@@ -1,4 +1,6 @@
-# Claim-to-Artifact Ledger
+# Claim-to-Artifact Ledger · May 4, 2026
+
+All counts below refer to the [84-row survey snapshot](../papers/snapshots/2026-05-04.csv). The [living statistics](STATS.md) include later papers. See the [December follow-up](stopping.md) for new evidence on learned stopping.
 
 This table maps central survey claims to the artifact fields or files that support them.
 
@@ -12,14 +14,14 @@ This table maps central survey claims to the artifact fields or files that suppo
 | Trace reporting is mechanically inspectable | `trace-schema/trace_schema.json`, `trace-schema/example_trace.json`, and `trace-schema/validate_trace.py` | The checker validates core structural constraints, not the full JSON Schema standard |
 | Sparse-credit claims are robust to near-miss exclusions | `docs/audits/coverage_stress_test_2026-05-03.md` reviews prompted frameworks, routers, product pages, and adjacent benchmarks from `papers/excluded.csv` | These rows add context but do not disclose strict counterfactual message credit or explicit learned O5 stopping |
 
-Use this ledger as a reading guide. The CSV is the source of truth for controlled tags; the manuscript interprets those tags under the evidence boundaries stated in the paper.
+Use this ledger as a reading guide. The frozen May CSV is the source of truth for controlled tags; the manuscript interprets those tags under the evidence boundaries stated in the paper.
 
 ## Reliability Spot-Check
 
 An independent second-pass spot-check is recorded in
 `docs/audits/independent_spotcheck_2026-05-03.csv` and
 `docs/audits/independent_spotcheck_2026-05-03.md`. It covers 32 retained
-rows, including all sparse-credit and industrial anchor rows. Agreement
+rows, including seven of eight orchestrator rows. WideSeek-R1 is absent from this check. Agreement
 under the broad controlled-field definitions was 32/32 for category,
 is-RL status, reward type, and orchestration form, and 31/32 for credit
 granularity. The disagreement was `halo`, where the independent reader

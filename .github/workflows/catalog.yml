@@ -1,0 +1,21 @@
+name: Validate catalog
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify generated artifacts and regression tests
+        run: |
+          python3 scripts/generate_readme_papers.py --check
+          python3 scripts/generate_stats.py --check
+          python3 trace-schema/validate_trace.py
+          python3 scripts/build_explorer.py --check
+          python3 -m unittest discover -s tests

@@ -35,7 +35,7 @@ CATEGORY_LABELS = {
 
 
 def load_papers():
-    with PAPERS.open(newline="") as f:
+    with PAPERS.open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -135,6 +135,8 @@ def render_entry(index, row):
 def render_paper_list(rows):
     rows_by_category = defaultdict(list)
     for row in rows:
+        if row["category"] not in CATEGORY_ORDER:
+            raise ValueError(f"Unknown category for {row['key']}: {row['category']}")
         rows_by_category[row["category"]].append(row)
 
     lines = [
@@ -182,7 +184,7 @@ def main():
 
     rows = load_papers()
     generated = render_paper_list(rows)
-    current = README.read_text()
+    current = README.read_text(encoding="utf-8")
     updated = replace_block(current, generated)
 
     if args.check:
@@ -192,7 +194,7 @@ def main():
         print("README.md is up to date")
         return 0
 
-    README.write_text(updated)
+    README.write_text(updated, encoding="utf-8")
     print(f"Updated README.md with {len(rows)} retained entries")
     return 0
 

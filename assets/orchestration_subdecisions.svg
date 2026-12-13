@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" role="img" aria-labelledby="title desc">
   <title id="title">Five orchestration sub-decisions</title>
-  <desc id="desc">The O1 to O5 orchestration decision chain: spawn, delegate, communicate, aggregate, and stop. O5 stopping is highlighted as uncovered by explicit training methods in the curated pool.</desc>
+  <desc id="desc">The O1 to O5 orchestration decision chain: spawn, delegate, communicate, aggregate, and stop. O5 stopping is highlighted as uncovered by explicit training methods in the May 2026 survey.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
@@ -13,7 +13,7 @@
   <rect width="980" height="430" rx="22" fill="#f8fafc"/>
   <rect x="38" y="34" width="904" height="348" rx="20" fill="#ffffff" stroke="#dbe3ef"/>
   <text x="68" y="75" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="800" fill="#0f172a">Five orchestration sub-decisions</text>
-  <text x="68" y="103" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#475569">Surveyed entries cover O1-O4; explicit learned stopping remains an open cell.</text>
+  <text x="68" y="103" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#475569">May 2026 survey only. See the December update for learned stopping.</text>
 
   <g stroke="#475569" stroke-width="2.4" fill="none" marker-end="url(#arrow)">
     <line x1="213" y1="182" x2="255" y2="182"/>

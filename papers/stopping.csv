@@ -1,0 +1,7 @@
+key,stop_scope,source_url,location
+iapo2026,Team execution,https://arxiv.org/html/2611.07495v1#S4.SS1,Section 4.1 and Table 3
+magic_graphs2026,Graph construction,https://arxiv.org/html/2609.26667v1#S4.SS2,Sections 4.2–4.3
+aspo2026,Node expansion,https://arxiv.org/html/2609.32430v1#S3.SS1,Sections 3.1–3.2
+harness_rl2026,Runtime learning unconfirmed,https://arxiv.org/html/2608.29641v1#S2.SS1,Section 2.1
+collator2026,Runtime learning unconfirmed,https://arxiv.org/html/2605.14483v2#S3.SS2,Sections 3.2–3.3
+evorouter2026,Runtime learning unconfirmed,https://arxiv.org/html/2610.35690v1#S4,Sections 3.2–4.4

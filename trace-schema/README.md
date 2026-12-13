@@ -16,4 +16,6 @@ From the repository root:
 python trace-schema/validate_trace.py trace-schema/example_trace.json
 ```
 
-The schema is intentionally minimal. It records the event graph needed to recompute reward, credit, parallelism, cost, and trace-level safety metrics without requiring raw prompt or tool content.
+The checker reads the local schema and supports its current type, enum, required field, object, array, reference and minimum constraints. It also checks event ID uniqueness, edge references and nonnegative custom costs. It implements a subset of Draft 2020-12. Extend it and its tests when introducing new keywords.
+
+A valid trace records aggregate channels and the declared graph. Recomputing causal credit or parallel speedup requires additional intervention data or timing baselines.
